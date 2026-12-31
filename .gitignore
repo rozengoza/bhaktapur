@@ -1,6 +1,7 @@
 # installed packages and build output (Vercel makes its own)
 node_modules/
 dist/
+site/
 
 # raw map downloads: only `npm run data` uses them, and it can fetch them again
 # data/city.json and data/far.bin are NOT ignored: the build needs both

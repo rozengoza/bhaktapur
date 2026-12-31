@@ -7,7 +7,8 @@
     "data": "node tools/fetch.mjs && node tools/bake.mjs",
     "dev": "node tools/build.mjs --serve",
     "build": "node tools/build.mjs",
-    "vercel-build": "node tools/build.mjs"
+    "vercel-build": "node tools/build.mjs --site",
+    "shots": "node tools/shots.mjs"
   },
   "dependencies": {
     "@fontsource/khand": "^6.0.0",

@@ -9,7 +9,7 @@ export const cellHash = (s, x, y) => { let h = (Math.imul(s, 73856093) ^ Math.im
 export const inPoly = (x, z, p) => { let c = false; for (let i = 0, n = p.length, j = n - 2; i < n; j = i, i += 2) if ((p[i + 1] > z) !== (p[j + 1] > z) && x < (p[j] - p[i]) * (z - p[i + 1]) / (p[j + 1] - p[i + 1]) + p[i]) c = !c; return c; };
 
 export const city = {}; // filled by loadData
-const unzip = async id => { const el = document.getElementById(id), s = atob(el.textContent), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); el.remove(); return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); };
+const unzip = async id => { const el = document.getElementById(id), gun = b => new Response(b.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); if (el.href) { const r = await fetch(el.href); if (!r.ok) throw Error('the map did not download'); return gun(await r.blob()); } const s = atob(el.textContent), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); el.remove(); return gun(new Blob([u])); };
 const CELL = 20, NX = 400;
 export const key = (x, z) => (Math.floor(z / CELL) + 200) * NX + Math.floor(x / CELL) + 200;
 class Hash { constructor() { this.m = new Map(); }

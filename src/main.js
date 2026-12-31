@@ -5,7 +5,7 @@ const save = { rs: 100, bike: 'thunder', paint: 0, own: ['thunder'], rider: 'bik
 PAINTS.push(['Temple gold', 0xc78d1f]);
 const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch { } };
 mountUI(); const raf = () => new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = r; requestAnimationFrame(() => c.port2.postMessage(0)); setTimeout(r, 60); });
-const step = async (f, t) => { $('#load i').style.width = f * 100 + '%'; if (t) $('#load p').textContent = t; await raf(); };
+const step = async (f, t) => { $('#load i').style.width = f * 100 + '%'; if (t) $('#lt').textContent = t; await raf(); };
 const G = { save, store, state: 'load' }; window.G = G; let R, p, life, mis, mat, map = null;
 async function boot() {
   await step(.03, 'Reading the street map'); await Promise.all([...['400 40px "Rozha One"', '700 40px Khand', '500 40px Khand'].map(f => document.fonts.load(f, 'कA')), loadData()]);
@@ -63,4 +63,4 @@ function hud(dt) { hudT += dt; const kmh = round(abs(p.foot ? p.wk.v : p.v) * 3.
   // floating labels
   for (let i = say.length; i--;) { const s = say[i]; s.t -= dt; if (s.t <= 0) { s.e.remove(); say.splice(i, 1); continue; } pos(s.e, s.x, s.y + (2 - s.t) * .15, s.z); } tagT ||= {}; const L = []; if (!mis.job) for (const g of mis.givers) { const q = hypot(g.at.x - p.px, g.at.z - p.pz); if (q < 85) L.push(['g' + mis.givers.indexOf(g), `<span lang="ne" style="all:unset">${mis.ne(g)}</span> ${esc(mis.label(g))}<i>${round(q)} m</i>`, g.at.x, H(g.at.x, g.at.z) + 3, g.at.z]); } else if (mis.job.to) { const j = mis.job, q = hypot(j.to.rx - p.px, j.to.rz - p.pz); if (q < 400) L.push(['to', `${esc(j.to.name)}<i>${round(q)} m</i>`, j.to.rx, H(j.to.rx, j.to.rz) + 4.6, j.to.rz]); } const seen = new Set(); for (const [k, h, x, y, z] of L) { seen.add(k); let e = tagT[k]; if (!e) { e = tagT[k] = document.createElement('span'); $('#tag').append(e); $('#tag').id && ($('#tags').append(e)); } if (e._h !== h) { e._h = h; e.innerHTML = h; } pos(e, x, y, z); } for (const k in tagT) if (!seen.has(k)) { tagT[k].remove(); delete tagT[k]; } }
 let tagT; function pos(e, x, y, z) { Pj.set(x, y, z).project(R.cam); const v = Pj.z < 1 && abs(Pj.x) < 1.1 && abs(Pj.y) < 1.1; e.style.visibility = v ? '' : 'hidden'; if (v) e.style.transform = `translate(${((Pj.x * .5 + .5) * innerWidth).toFixed(1)}px,${((-Pj.y * .5 + .5) * innerHeight).toFixed(1)}px) translate(-50%,-100%)`; }
-boot().catch(e => { console.error(e); const l = $('#load p'); if (l) l.textContent = 'Sawari could not start: ' + e.message + '. It needs a browser with WebGL 2.'; });
+boot().catch(e => { console.error(e); const l = $('#lt'); if (l) l.textContent = 'Sawari could not start: ' + e.message + '. It needs a browser with WebGL 2.'; });
